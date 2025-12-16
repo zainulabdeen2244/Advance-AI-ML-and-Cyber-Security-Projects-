@@ -1,0 +1,16 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Dr Hacker AI Connected Frontend</h2>
+<button onclick="run()">Run AI Scan</button>
+<pre id="out"></pre>
+<script>
+async function run(){
+  const ai=await fetch("http://localhost:8000/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:"scan target"})}).then(r=>r.json());
+  const tool=await fetch("http://localhost:8000/tool",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tool:"nmap",target:"127.0.0.1"})}).then(r=>r.json());
+  document.getElementById("out").textContent=JSON.stringify({ai,tool},null,2);
+}
+</script>
+</body>
+</html>
